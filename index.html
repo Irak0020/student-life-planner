@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Life Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="main.css"/>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <h1>Student <span>Life Planner</span></h1>
+  <span id="live-clock"></span>
+</header>
+
+<!-- ── Quote Banner (populated by async fetch) ── -->
+<div id="quote-banner" style="
+  background:#fff8ee;
+  border-bottom:1px solid #e2d9c8;
+  text-align:center;
+  padding:10px 24px;
+  font-size:0.82rem;
+  color:#7a6e60;
+  font-style:italic;
+  min-height:36px;
+"></div>
+
+<!-- ── Main Grid ── -->
+<main>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-value" id="stat-total">0</div>
+      <div class="stat-label">Total Tasks</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-done">0</div>
+      <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-habits">0</div>
+      <div class="stat-label">Habits Tracked</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-goals">0</div>
+      <div class="stat-label">Goals Active</div>
+    </div>
+  </div>
+
+  <!-- ── Task Manager ── -->
+  <div class="card">
+    <div class="card-title">
+      <span class="dot" style="background:var(--accent)"></span>
+      Tasks
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="task-input" placeholder="Add a new task…" maxlength="80"/>
+      <select id="task-priority">
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
+      <button class="btn btn-primary" onclick="addTask()">Add</button>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab active" onclick="setFilter('all', this)">All</button>
+      <button class="tab" onclick="setFilter('active', this)">Active</button>
+      <button class="tab" onclick="setFilter('done', this)">Done</button>
+    </div>
+
+    <ul id="task-list"></ul>
+    <p class="empty" id="task-empty" style="display:none">No tasks yet. Add one above!</p>
+  </div>
+
+  <!-- ── Habit Tracker ── -->
+  <div class="card">
+    <div class="card-title">
+      <span class="dot" style="background:var(--accent2)"></span>
+      Habit Tracker
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="habit-input" placeholder="Add a habit (e.g. Drink water)…" maxlength="40"/>
+      <button class="btn btn-green" onclick="addHabit()">Add</button>
+    </div>
+
+    <div class="habit-list" id="habit-list"></div>
+    <p class="empty" id="habit-empty" style="display:none">No habits yet. Add one above!</p>
+  </div>
+
+  <!-- ── Daily Goals (full width) ── -->
+  <div class="card goal-card">
+    <div class="card-title">
+      <span class="dot" style="background:var(--accent3)"></span>
+      Daily Goals
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="goal-input" placeholder="Goal title…" maxlength="60"/>
+      <input type="date" id="goal-deadline"/>
+      <button class="btn btn-blue" onclick="addGoal()">Add Goal</button>
+    </div>
+
+    <div class="goal-grid" id="goal-grid"></div>
+    <p class="empty" id="goal-empty" style="display:none">No goals yet. Add one above!</p>
+  </div>
+
+</main>
+
+<!-- ── Edit Task Modal ── -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h3>Edit Task</h3>
+    <label>Task name</label>
+    <input type="text" id="edit-task-text" maxlength="80"/>
+    <label>Priority</label>
+    <select id="edit-task-priority">
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn" style="background:var(--border);color:var(--text)" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEdit()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast Notification ── -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
